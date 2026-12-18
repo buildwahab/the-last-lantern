@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e2034"><link rel="icon" href="/crest.svg">
+<title>Films &amp; downloads — The Last Lantern · Winter Light</title>
+<style>
+@font-face{font-family:Book;src:url(/assets/cormorant-garamond-latin-600-normal.woff2);font-display:swap}
+@font-face{font-family:Sans;src:url(/assets/dm-sans-latin-500-normal.woff2);font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#193753,#0d1e32 70%);color:#fff1d7;font:1rem/1.5 Sans,sans-serif;min-height:100vh}
+body:before{content:'';position:fixed;inset:0;z-index:-1;opacity:.065;background:url(/washi.png)}
+main{width:min(93%,1030px);margin:auto;padding-bottom:28px;text-align:center}
+a,button{color:inherit;font:inherit;text-decoration:none;border:0;background:none;cursor:pointer;padding:0}
+header{display:flex;align-items:center;justify-content:space-between;margin:0 4vw;padding:26px 0 4px;font-size:14px}
+header a{display:flex;align-items:center;gap:10px}
+header img{width:42px;transform:rotate(-7deg)}
+header a:first-child{font:26px Book;letter-spacing:-.035em}
+header b,small,a:hover,button:hover,button[aria-pressed=true]{color:#f3c889}
+h1{font:clamp(40px,4.3vw,62px)/1.06 Book,serif;letter-spacing:-.035em;margin:.19em 0 .33em}
+video{display:block;max-width:100%;aspect-ratio:16/9;width:min(100%,101vh);margin:0 auto 24px;box-shadow:0 14px 54px #040d22ad;outline:1px solid #c5975b97;background:black}
+nav{display:flex;justify-content:center;gap:clamp(21px,5vw,42px);margin:0 0 21px;font-size:15px}
+button{padding:4px 0 7px;border-bottom:1px solid transparent}
+button[aria-pressed=true]{border-color:currentColor}
+small{font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+footer{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:13px}
+footer a{border:1px solid #ddb36b75;display:flex;align-items:center;gap:10px;padding:11px 19px;border-radius:30px;font-size:14px}
+footer a:hover{background:#13283f}
+svg{stroke:#f3c889;fill:none;width:17px;height:17px;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+p{font-size:14px}
+@media(max-width:700px){header{font-size:13px;padding:20px 0 38px}header img{width:30px}header a:first-child{font-size:21px}
+footer{flex-direction:column;align-items:center;gap:10px}footer a{min-width:220px;justify-content:center}nav{font-size:13px;margin-bottom:15px}video{margin-bottom:30px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="down" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M7 10l5 5 5-5m-5 5V3"/></symbol></svg>
+<header><a href="/"><img alt="" src="/crest.svg">Folded Worlds</a><a href="/">Back to the book</a></header>
+<main>
+<small>Winter Light Edition</small>
+<h1>The Last Lantern</h1>
+<nav aria-label="Choose a film">
+<button aria-pressed="true">Narrated story · 1:18</button>
+<button aria-pressed="false">Showcase · 0:30</button>
+</nav>
+<video controls playsinline preload="metadata" poster="/cinema/lantern.jpg" src="/Winter-Light-Story.mp4">
+<track kind="captions" src="/story.vtt" srclang="en" label="English">
+</video>
+<p id="fallback" hidden>Use the MP4 links below to open a film in your video player.</p>
+<small>Downloads &nbsp; · &nbsp; Films in 1080p at 60 fps</small>
+<footer>
+<a href="/Winter-Light-Story.mp4" download><svg><use href="#down"/></svg>Narrated story · MP4</a>
+<a href="/Winter-Light-Showcase.mp4" download><svg><use href="#down"/></svg>Showcase · MP4</a>
+<a href="/Winter-Light-Source.zip" download><svg><use href="#down"/></svg>Source project · ZIP</a>
+</footer>
+</main>
+<script>
+const video=document.querySelector('video'),tabs=[...document.querySelectorAll('button')],links=[...document.querySelectorAll('footer a')],notice=document.querySelector('#fallback')
+video.onerror=()=>{
+ notice.hidden=false
+ if(['localhost','127.0.0.1'].includes(location.hostname)){
+  notice.innerHTML='Add the two MP4 downloads to the public folder to watch locally. <a style="color:#f3c889;text-decoration:underline" href="https://lantern-winter-light.courteouswisteria16.chatgpt.site/cinema/">Open the hosted films</a>'
+ }
+}
+if(video.error)video.onerror()
+tabs.forEach((tab,i)=>tab.onclick=()=>{
+ if(tab.getAttribute('aria-pressed')==='true'){if(video.paused)video.play().catch(()=>{});return}
+ tabs.forEach((t,k)=>t.setAttribute('aria-pressed',k===i))
+ notice.hidden=true
+ video.firstElementChild.src=i?'/showcase.vtt':'/story.vtt'
+ video.src=links[i].href
+ video.load()
+ video.play().catch(()=>{})
+})
+</script>
+</body>
+</html>

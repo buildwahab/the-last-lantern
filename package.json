@@ -1,0 +1,23 @@
+{
+  "name": "the-last-lantern",
+  "version": "1.0.0",
+  "description": "A narrated, interactive pop-up book set in Paper Valley",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node film/validate.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/dm-sans": "^5.3.1",
+    "three": "^0.180.0"
+  },
+  "private": true,
+  "devDependencies": {
+    "@fontsource/shippori-mincho": "^5.3.1",
+    "playwright-core": "^1.66.1",
+    "vite": "^7.1.9"
+  }
+}

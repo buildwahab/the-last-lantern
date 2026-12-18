@@ -1,0 +1,7 @@
+node_modules/
+dist/
+scratch/
+shared/
+library-files/
+*.zip
+exports/

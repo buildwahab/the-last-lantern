@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <title>The Last Lantern · Winter Light Edition — Folded Worlds</title>
+ <meta name="description" content="Open a paper storybook, walk into a winter village, and follow Mina as she looks for a lost star. A narrated, interactive folktale.">
+ <meta name="theme-color" content="#101e32"><link rel="icon" href="/crest.svg">
+ <link rel="preload" href="/title.png" as="image"><link rel="preload" href="/frontispiece.png" as="image">
+</head>
+<body data-mode="cover">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+ <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M16.9 7.1 14 14l-6.9 2.9L10 10z"/><circle fill="currentColor" cx="12" cy="12" r=".7"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6.5C9.4 4.4 5 4 1.9 4.9v14c3.2-1 7.1-.3 10.1 1.1 3-1.4 6.9-2.1 10.1-1.1v-14C19 4 14.6 4.4 12 6.5Zm0 0V20"/></symbol>
+ <symbol id="film" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3Z"/></symbol>
+ <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+ <symbol id="exitfull" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M9 21v-6H3m12 6v-6h6"/></symbol>
+ <symbol id="spark" viewBox="0 0 24 24"><path d="M10 4C9 11 8 12 2 13c6 1 7 2 8 9 1-7 2-8 8-9-6-1-7-2-8-9ZM18 1c-.5 3-1.5 4-4 4.5 2.5.5 3.5 1.5 4 4.5.5-3 1.5-4 4-4.5C19.5 5 18.5 4 18 1Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" stroke-width="3.4"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></symbol>
+ <symbol id="skip" viewBox="0 0 24 24"><path d="M4 9a9 9 0 1 1 0 6m0-6h5M4 9V4"/><path d="M13.6 8.5h-3.3l-.3 3h1.8a2 2 0 0 1 0 4h-2"/></symbol>
+</svg>
+<main id="stage">
+ <canvas aria-label="An open storybook, The Last Lantern, illustrated with Mina in her red scarf looking out over the village."></canvas>
+ <div id="fade"></div>
+ <header>
+  <button id="home" title="Return to the book"><img src="/crest.svg" alt=""><span>Folded Worlds</span></button>
+  <button id="exit" title="Return to the book"><svg><use href="#book"/></svg>Back to book</button>
+  <div id="tools">
+   <button id="audio" aria-pressed="true"><span class="waves"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Sound on</span></button>
+   <button id="fullscreen" title="Full screen" aria-label="Full screen"><svg><use href="#full"/></svg></button>
+  </div>
+ </header>
+ <h1 class="sr">The Last Lantern</h1>
+ <section id="cover" aria-label="Open the story">
+  <button id="start"><svg><use href="#spark"/></svg><span>Bring Story to Life</span></button>
+  <div id="bottom">
+   <a href="/cinema/" id="downloads" aria-label="Films and downloads"><svg><use href="#film"/></svg><span>Films &amp; downloads</span></a>
+   <button id="explore"><svg><use href="#compass"/></svg>Explore freely</button>
+   <button id="read" aria-label="Read the story"><svg><use href="#book"/></svg><span>Read the story</span></button>
+  </div>
+ </section>
+ <section id="transport" aria-label="Guided story">
+  <div id="sub" aria-live="off"><span></span></div>
+  <div id="bar">
+   <button id="toggle" title="Pause" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+   <button id="rewind" title="Back five seconds" aria-label="Back five seconds"><svg><use href="#skip"/></svg></button>
+   <time id="elapsed">0:00</time><input id="timeline" type="range" min="0" max="78" step=".01" value="0" aria-label="Position in the story"><time>1:18</time>
+   <button id="cc" aria-label="Captions" title="Captions" aria-pressed="true">CC</button>
+   <button id="wander"><svg><use href="#compass"/></svg><span>Explore</span></button>
+  </div>
+ </section>
+ <section id="free" aria-label="Explore Paper Valley">
+  <div id="hint">Drag to look around · Walk with WASD or the arrow keys</div>
+  <div id="joystick" aria-label="Drag to walk"><i></i></div>
+  <div id="freebar">
+   <button id="resume"><svg><use href="#play"/></svg><span>Start story</span></button>
+   <button id="lantern" aria-label="Toggle village lights"><svg><use href="#spark"/></svg><span>Dim village</span></button>
+  </div>
+ </section>
+ <div id="loader"><img src="/crest.svg" alt="Opening the book"></div>
+ <section id="error" hidden><div><h2>The Last Lantern</h2><p>The paper world needs WebGL 2 on this device.</p><a href="/cinema/">Watch the narrated story</a></div></section>
+ <dialog id="text"><article><button id="close" aria-label="Close"><svg><use href="#cross"/></svg></button>
+ <img src="/crest.svg" alt=""><h2>The Last Lantern</h2><div id="prose"></div><small>Folded Worlds &nbsp; · &nbsp; Paper Valley</small></article></dialog>
+ <audio id="guide" preload="auto" src="/story.mp3"></audio>
+ <audio id="music" preload="none" src="/walk.mp3" loop></audio>
+ <audio id="water" preload="none" src="/creek.mp3" loop></audio>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
